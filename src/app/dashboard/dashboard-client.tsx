@@ -10,7 +10,7 @@ import {
   CardContent,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Clock, CalendarDays, Plus } from "lucide-react";
+import { Clock, CalendarDays, Plus, Dumbbell } from "lucide-react";
 import type { WorkoutRow } from "@/data/workouts";
 
 function getDuration(startedAt: Date, completedAt: Date | null): string | null {
@@ -52,11 +52,29 @@ function WorkoutCard({ workout }: { workout: WorkoutRow }) {
   );
 }
 
-function EmptyState({ dateLabel }: { dateLabel: string }) {
+function EmptyState({
+  dateLabel,
+  onNewWorkout,
+}: {
+  dateLabel: string;
+  onNewWorkout: () => void;
+}) {
   return (
-    <div className="flex flex-col items-center justify-center py-12 text-center text-muted-foreground">
-      <p className="text-lg font-medium">No workouts on {dateLabel}</p>
-      <p className="mt-1 text-sm">Press &quot;New Workout&quot; to log one.</p>
+    <div className="mx-auto flex w-fit flex-col items-center justify-center rounded-2xl border-2 border-dashed border-muted-foreground/25 bg-muted/20 px-8 py-16 text-center">
+      <Dumbbell className="mb-4 h-12 w-12 text-muted-foreground/40" />
+      <p className="text-xl font-semibold text-foreground">
+        No workouts on {dateLabel}
+      </p>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Log your first workout for this day
+      </p>
+      <button
+        onClick={onNewWorkout}
+        className="mt-6 flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+      >
+        <Plus className="h-4 w-4" />
+        New Workout
+      </button>
     </div>
   );
 }
@@ -78,12 +96,8 @@ export default function DashboardClient({
   return (
     <main className="container mx-auto px-4 py-8">
       {/* Header */}
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-8">
         <h1 className="text-3xl font-bold">Workout Dashboard</h1>
-        <button className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-          <Plus className="h-4 w-4" />
-          New Workout
-        </button>
       </div>
 
       {/* Two-column layout */}
@@ -112,7 +126,7 @@ export default function DashboardClient({
               ))}
             </div>
           ) : (
-            <EmptyState dateLabel={shortLabel} />
+            <EmptyState dateLabel={shortLabel} onNewWorkout={() => {}} />
           )}
         </section>
       </div>
